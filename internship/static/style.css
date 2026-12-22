@@ -76,6 +76,15 @@ button:disabled {
     cursor: not-allowed;
 }
 
+/* Center the Register button inside the form container */
+.container button[type="submit"] {
+    display: block;
+    width: auto;
+    min-width: 280px;
+    margin: 28px auto 0;
+    padding: 14px 36px;
+}
+
 .message {
     margin-top: 15px;
     text-align: center;
@@ -227,6 +236,9 @@ header a {
 }
 
 .section {
+    display: block;
+    width: 100%;
+    grid-column: 1 / -1;
     margin-bottom: 30px;
 }
 
@@ -280,6 +292,33 @@ footer {
     font-size: 13px;
 }
 
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-wrapper input {
+    padding-right: 65px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 8px;
+    width: auto;
+    padding: 5px 10px;
+    background: transparent;
+    color: #1264c5;
+    border: none;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.toggle-password:hover {
+    background: #eef4fc;
+}
+
 @media(max-width: 650px) {
     .login-card {
         grid-template-columns: 1fr;
@@ -308,30 +347,4 @@ footer {
     .full {
         grid-column: auto;
     }
-}
-.password-wrapper {
-    position: relative;
-    display: flex;
-    align-items: center;
-}
-
-.password-wrapper input {
-    padding-right: 65px;
-}
-
-.toggle-password {
-    position: absolute;
-    right: 8px;
-    width: auto;
-    padding: 5px 10px;
-    background: transparent;
-    color: #1264c5;
-    border: none;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-}
-
-.toggle-password:hover {
-    background: #eef4fc;
 }
