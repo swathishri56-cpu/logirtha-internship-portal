@@ -77,6 +77,13 @@ button:disabled {
 }
 
 /* Center the Register button inside the form container */
+/* Center the Register button, login link, and footer across the full width */
+.container button[type="submit"],
+.container .switch-link,
+.container footer {
+    grid-column: 1 / -1;
+}
+
 .container button[type="submit"] {
     display: block;
     width: auto;
@@ -84,7 +91,6 @@ button:disabled {
     margin: 28px auto 0;
     padding: 14px 36px;
 }
-
 .message {
     margin-top: 15px;
     text-align: center;
