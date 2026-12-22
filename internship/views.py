@@ -9,6 +9,7 @@ from django.contrib.admin.views.decorators import staff_member_required
 from .models import Student
 
 
+
 def home(request):
     return render(request, 'index.html')
 

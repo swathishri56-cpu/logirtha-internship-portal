@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Logirtha Technologies</title>
+    <style>
+        * { box-sizing: border-box; font-family: 'DM Sans', sans-serif; }
+        body { background: #f3f7fc; color: #172b4d; margin: 0; padding: 30px 15px; }
+        .wrap { max-width: 1150px; margin: auto; }
+        .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+        .topbar h1 { margin: 0; color: #1264c5; font-size: 24px; }
+        .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+        .stat-card { background: #fff; padding: 18px; border-radius: 10px; box-shadow: 0 4px 16px #163b6410; text-decoration: none; color: inherit; border: 2px solid transparent; }
+        .stat-card.active { border-color: #1264c5; }
+        .stat-card .num { font-size: 28px; font-weight: 700; color: #1264c5; }
+        .stat-card .lbl { font-size: 13px; color: #64748b; margin-top: 4px; }
+        .table-box { background: #fff; border-radius: 12px; box-shadow: 0 8px 30px #163b6412; overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; min-width: 850px; }
+        th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
+        th { background: #f8fafc; color: #475569; font-weight: 700; }
+        .badge { padding: 5px 12px; border-radius: 999px; font-weight: 700; font-size: 12px; display: inline-block; }
+        .badge-Pending { background: #fef3c7; color: #92400e; }
+        .badge-Approved { background: #dcfce7; color: #166534; }
+        .badge-Rejected { background: #fee2e2; color: #991b1b; }
+        .btn-group { display: flex; gap: 6px; }
+        button { padding: 6px 12px; border: none; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; color: #fff; }
+        .btn-approve { background: #16a34a; }
+        .btn-reject { background: #dc2626; }
+        .btn-pending { background: #d97706; }
+        .logout { color: #1264c5; font-weight: 700; text-decoration: none; }
+        @media(max-width: 700px) { .stats { grid-template-columns: 1fr 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <div class="topbar">
+            <h1>Logirtha Admin — Intern Approvals</h1>
+            <a href="{% url 'logout' %}" class="logout">Logout</a>
+        </div>
+
+        <div class="stats">
+            <a href="{% url 'admin_dashboard' %}" class="stat-card {% if not active_status %}active{% endif %}">
+                <div class="num">{{ total_count }}</div><div class="lbl">Total Applications</div>
+            </a>
+            <a href="?status=Pending" class="stat-card {% if active_status == 'Pending' %}active{% endif %}">
+                <div class="num">{{ pending_count }}</div><div class="lbl">Pending</div>
+            </a>
+            <a href="?status=Approved" class="stat-card {% if active_status == 'Approved' %}active{% endif %}">
+                <div class="num">{{ approved_count }}</div><div class="lbl">Approved</div>
+            </a>
+            <a href="?status=Rejected" class="stat-card {% if active_status == 'Rejected' %}active{% endif %}">
+                <div class="num">{{ rejected_count }}</div><div class="lbl">Rejected</div>
+            </a>
+        </div>
+
+        <div class="table-box">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email / Mobile</th>
+                        <th>College & Dept</th>
+                        <th>Domain / Mode</th>
+                        <th>Duration</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td><strong>{{ student.full_name }}</strong><br><small>{{ student.roll_number }}</small></td>
+                        <td>{{ student.email }}<br><small>+91 {{ student.mobile }}</small></td>
+                        <td>{{ student.college }}<br><small>{{ student.department }} ({{ student.degree }})</small></td>
+                        <td>{{ student.domain }}<br><small>{{ student.mode }}</small></td>
+                        <td>{{ student.duration_days }} days</td>
+                        <td><span class="badge badge-{{ student.status }}">{{ student.status }}</span></td>
+                        <td>
+                            <form method="post" action="{% url 'admin_update_status' student.id %}" class="btn-group">
+                                {% csrf_token %}
+                                <button type="submit" name="status" value="Approved" class="btn-approve">Approve</button>
+                                <button type="submit" name="status" value="Rejected" class="btn-reject">Reject</button>
+                                <button type="submit" name="status" value="Pending" class="btn-pending">Pending</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="7" style="text-align: center; color: #64748b; padding: 30px;">No students found.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
